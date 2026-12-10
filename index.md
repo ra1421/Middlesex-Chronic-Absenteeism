@@ -10,17 +10,17 @@ Raiha Malik | Command-Line GIS | Rutgers University | Final Project
 
 My final project focused on the variation of chronic absenteeism among public schools in Middlesex County. I was also interested in whether schools with higher absenteeism rates are generally in lower-income neighborhoods. I chose median household income as my Census variable to explore this question.
 
-Students missing 10% or more of the days they are enrolled in school is generally referred to as chronic absenteeism. For this project, I used the chronic absenteeism rate for All Students for the 2024–25 school year. Crucially, the income data describes the Census tract where each school is located, not necessarily where its students live.
+Students missing 10% or more of the days they are enrolled in school is generally referred to as chronic absenteeism. For this project, I used the chronic absenteeism rate for All Students for the 2024-25 school year. Crucially, the income data describes the Census tract where each school is located, not necessarily where its students live.
 
 ## Data sources and preparation
 
 | Dataset | Source and time period | Data preparation |
 | --- | --- | --- |
-| Chronic absenteeism | [NJ Department of Education School Performance Reports](https://www.nj.gov/education/spr/download/), 2024–25, released May 21, 2026 | I extracted the Chronic Absenteeism Trends worksheet from the Excel database and saved it as a CSV. I filtered the data to Middlesex County, 2024–25 and All Students, removed the percent signs from the rates and created a state school ID using the county, district and school codes. |
-| School locations | [NCES EDGE Public School Locations, 2024–25](https://catalog.data.gov/dataset/public-school-locations-2024-25) | I downloaded the school point data from the NCES ArcGIS service as a GeoJSON file and filtered it to Middlesex County. The file contains school coordinates and federal school IDs. |
-| School directory | [NCES Common Core of Data, 2024–25](https://nces.ed.gov/ccd/Data/zip/ccd_sch_029_2425_w_1a_073025.zip), July 2025 file | I used the CSV file from the ZIP archive to connect the state school IDs in the NJDOE data with the federal school IDs in the NCES location data. |
+| Chronic absenteeism | [NJ Department of Education School Performance Reports](https://www.nj.gov/education/spr/download/), 2024-25, released May 21, 2026 | I extracted the Chronic Absenteeism Trends worksheet from the Excel database and saved it as a CSV. I filtered the data to Middlesex County, 2024-25 and All Students, removed the percent signs from the rates and created a state school ID using the county, district and school codes. |
+| School locations | [NCES EDGE Public School Locations, 2024-25](https://catalog.data.gov/dataset/public-school-locations-2024-25) | I downloaded the school point data from the NCES ArcGIS service as a GeoJSON file and filtered it to Middlesex County. The file contains school coordinates and federal school IDs. |
+| School directory | [NCES Common Core of Data, 2024-25](https://nces.ed.gov/ccd/Data/zip/ccd_sch_029_2425_w_1a_073025.zip), July 2025 file | I used the CSV file from the ZIP archive to connect the state school IDs in the NJDOE data with the federal school IDs in the NCES location data. |
 | Census tract boundaries | [U.S. Census Bureau 2024 TIGER/Line shapefiles](https://www2.census.gov/geo/tiger/TIGER2024/TRACT/tl_2024_34_tract.zip) | I downloaded the New Jersey tract shapefile, selected the 192 tracts in Middlesex County using county FIPS code 023 and saved them as GeoJSON. |
-| Median household income | [U.S. Census Bureau, 2020–2024 ACS 5-year estimates, table B19013](https://data.census.gov/table/ACSDT5Y2024.B19013), released January 2026 | I retrieved the estimates and margins of error through the Census API, saved the JSON response as a CSV and joined the data to the Census tracts using the 11-digit GEOID. Income is reported in 2024 inflation-adjusted dollars. |
+| Median household income | [U.S. Census Bureau, 2020-2024 ACS 5-year estimates, table B19013](https://data.census.gov/table/ACSDT5Y2024.B19013), released January 2026 | I retrieved the estimates and margins of error through the Census API, saved the JSON response as a CSV and joined the data to the Census tracts using the 11-digit GEOID. Income is reported in 2024 inflation-adjusted dollars. |
 
 ### Spatial processing and data quality
 
