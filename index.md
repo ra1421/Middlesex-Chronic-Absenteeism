@@ -1,10 +1,10 @@
 ---
-title: Chronic Absenteeism in Middlesex County
+Title: Chronic Absenteeism in Middlesex County
 ---
 
 # Chronic Absenteeism and Neighborhood Socioeconomic Conditions in Middlesex County, NJ
 
-**Raiha Malik | Command-Line GIS | Rutgers University | Final Project**
+Raiha Malik | Command-Line GIS | Rutgers University | Final Project
 
 ## About the project
 
