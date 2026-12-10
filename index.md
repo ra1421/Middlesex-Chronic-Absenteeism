@@ -8,9 +8,9 @@ Raiha Malik | Command-Line GIS | Rutgers University | Final Project
 
 ## About the project
 
-For my final project, I wanted to see how chronic absenteeism varies across public schools in Middlesex County. I was also interested in whether schools with higher absenteeism rates tend to be located in lower-income neighborhoods. I chose median household income as my Census variable to explore this question.
+My final project focused on the variation of chronic absenteeism among public schools in Middlesex County. I was also interested in whether schools with higher absenteeism rates are generally in lower-income neighborhoods. I chose median household income as my Census variable to explore this question.
 
-Chronic absenteeism generally refers to students missing 10% or more of the days they are enrolled in school. For this project, I used the chronic absenteeism rate for All Students for the 2024–25 school year. One important thing to keep in mind is that the income data describe the Census tract where each school is located, not necessarily where its students live.
+Students missing 10% or more of the days they are enrolled in school is generally referred to as chronic absenteeism. For this project, I used the chronic absenteeism rate for All Students for the 2024–25 school year. Crucially, the income data describes the Census tract where each school is located, not necessarily where its students live.
 
 ## Data sources and preparation
 
@@ -24,28 +24,31 @@ Chronic absenteeism generally refers to students missing 10% or more of the days
 
 ### Spatial processing and data quality
 
-After filtering the NJDOE data, I had 184 schools with usable chronic absenteeism rates, including four charter schools. The NCES location data had 213 school points. Using the CCD directory, I was able to match all 184 schools by ID. I excluded the remaining 29 NCES school locations because they did not have a matching record in my selected NJDOE data. I also checked for duplicate school IDs and found none in the final matched dataset.
+My final sample of NJDOE data consisted of 184 schools with usable chronic absenteeism rates, four of which were charter schools. There were 213 school points in the NCES location data. Using the CCD directory, I matched all 184 schools by ID. I excluded the other 29 NCES school locations because they did not have a matching record in my selected NJDOE data. No duplicate school IDs were found in the final matched dataset.
 
-Before doing the spatial join, I converted the school points and Census tracts to the same coordinate reference system (New Jersey State Plane, EPSG:3424). I then used a spatial join to identify the Census tract in which each school was located. All 184 schools were successfully assigned to a tract. I used the resulting school points in the second static map and the interactive map. I also dissolved the Census tract boundaries to create a county outline. For the interactive map in Folium, I converted the data back to EPSG:4326.
+I converted the school points and Census tracts to the same coordinate reference system (New Jersey State Plane, EPSG:3424) before doing the spatial join. Then, I spatially joined the schools to their respective Census tracts. Every school (184 total) was matched to a tract. The resulting school points were used in the second static map and the interactive map. To form a county boundary, I also dissolved the boundaries of the Census tract. I converted the data back to EPSG:4326 for the interactive map in Folium.
 
-Since the ACS income figures are estimates, I also wanted to check their reliability. I calculated the coefficient of variation (CV) by dividing the margin of error by 1.645 to get the standard error, dividing the standard error by the income estimate and multiplying by 100.
+I also wanted to check the reliability of the ACS income figures, as they are estimates. To find the coefficient of variation (CV), I took the margin of error, divided it by 1.645 to get the standard error, divided that by the income estimate, and multiplied by 100.
 
 Of the 192 Census tracts:
 
 - 186 had income estimates with a CV below 40%.
+
 - One had a CV of 40% or higher.
+
 - Four did not have an income estimate.
+
 - One had an upper-coded income estimate of $250,000+ without a usable margin of error.
 
-I did not use the negative special codes in the Census data as actual income estimates or margins of error. I used different map symbols to distinguish missing income estimates and the two tracts with reliability exceptions.
+The negative special codes in the Census data were excluded from my actual income estimates and margins of error. To distinguish the missing income estimates from the two tracts with reliability exceptions, I used different map symbols.
 
 ## Static map 1: Median household income by Census tract
 
 ![Median household income by Census tract in Middlesex County](median_household_income.png)
 
-For this map, I divided median household income into five groups using quantiles. I wanted to show how income varies across the county rather than use fixed income categories. There are several higher-income tracts in the western and southern parts of Middlesex County, while some lower-income tracts are concentrated in the central and eastern parts. However, there is quite a bit of variation even within these areas.
+To make this map, I used quantiles to divide median household income into five groups. Rather than use fixed income categories, I wanted to show how income varies across the county. Middlesex County contains several higher-income tracts in the western and southern regions, while some lower-income tracts are concentrated in the central and eastern regions. Even within these areas, however, there is quite a bit of variation.
 
-The four tracts without income estimates are shown in gray. I used red diagonal hatching for the tract with a CV of 40% or higher and cross-hatching for the tract where the CV could not be calculated. I included the tract with an income of $250,000+ in the highest income group on the map, but excluded it from my numerical income comparison.
+Gray represents the four tracts without income estimates. The tract with a CV of 40% or more was colored with red diagonal hatching, while the tract where the CV could not be calculated was cross-hatched. I excluded the tract with an income of $250,000+ from my numerical income comparison, but included it in the highest income group on the map.
 
 ## Static map 2: Chronic absenteeism across public schools
 
@@ -59,11 +62,11 @@ Two pairs of schools share the same coordinates. For the static map, I placed th
 
 ## Interactive map: Chronic absenteeism and median household income
 
-I created the interactive map to bring both variables together and make it easier to explore individual schools and their surrounding neighborhoods.
+To make it easier to see how both factors interact, I created this interactive map that allows you to easily investigate schools and their surrounding neighborhoods.
 
-You can hover over a school to see its name and chronic absenteeism rate. Clicking on a school provides additional information, including its district, school level, absenteeism rate, Census tract ID and median household income. The Census tract layer also provides information about income estimates and their reliability.
+Hovering over a school displays its name and chronic absenteeism rate. Clicking on a school displays additional details, such as its district, school level and absenteeism rate, along with its Census tract ID and median household income. Information on income estimates and their reliability is also available in the Census tract layer.
 
-Both layers are visible when the map first opens, but you can turn either layer off and switch between the gray Esri basemap and OpenStreetMap. For schools that share coordinates, clicking on the marker will display both school records.
+When the map first opens, both layers are visible, but either layer can be turned off, and you can switch between the gray Esri basemap and OpenStreetMap. Clicking on the marker of schools with shared coordinates will show the records of both schools.
 
 <iframe src="interactive_school_map.html" title="Interactive map of chronic absenteeism and median household income in Middlesex County" width="100%" height="740" style="border:1px solid #d1d5db; border-radius:4px;"></iframe>
 
@@ -71,13 +74,13 @@ Both layers are visible when the map first opens, but you can turn either layer 
 
 ## Findings and limitations
 
-After looking at both maps, I wanted to see whether the relationship between income and chronic absenteeism could also be seen in the numbers. I used the 180 schools located in Census tracts with usable income estimates and CVs below 40%. The Pearson correlation between median household income and chronic absenteeism was approximately −0.29. This suggests a negative relationship between the two variables, although the relationship is relatively weak.
+After looking at both maps, I wanted to see if the relationship between income and chronic absenteeism was also reflected in the numbers. I took the 180 schools that are in Census tracts with usable income estimates and CVs under 40%. The Pearson correlation between chronic absenteeism and median household income was about −0.29. This suggests a relatively weak but negative relationship between the two variables.
 
-Schools located in the lowest tract-income group had an average chronic absenteeism rate of about 14.2%, compared to 10.0% for schools in the highest income group. However, schools in the middle income group had an average rate of 15.7%. The pattern was therefore not consistent across all five income groups.
+While schools in the highest income group had a 10.0% average chronic absenteeism rate, schools in the lowest tract-income group averaged about 14.2%. Schools in the middle income group, however, had an average rate of 15.7%. The pattern, however, was not consistent across all five income groups.
 
-There are a few limitations to this analysis. First, I used the income of the Census tract where a school is located. Students attending that school may live in other Census tracts, so this does not tell us the household income of the students themselves. Also, some schools are located in the same Census tract and therefore have the same income estimate. I did not account for differences in school size, grade levels, student characteristics or other factors that may contribute to chronic absenteeism.
+This analysis has several limitations. First, I used the income of the Census tract where a school is located. This does not tell us the household income of the students themselves, because students attending that school may live in other Census tracts. Furthermore, some schools share a Census tract and thus have the same income estimate. I didn't take into consideration the variation in school size, grade level, student body characteristics or other aspects that might be related to chronic absenteeism.
 
-Overall, I found some evidence of a relationship between neighborhood income and school-level chronic absenteeism in Middlesex County. However, income alone does not explain the differences in absenteeism rates across schools. I think this would be an interesting relationship to explore further with more detailed data.
+Overall, some evidence of a relationship between neighborhood income and school-level chronic absenteeism in Middlesex County was found. Nevertheless, the variation in school absenteeism rates cannot be solely attributed to income. I think more detailed data would help us study this relationship in greater depth.
 
 ---
 
